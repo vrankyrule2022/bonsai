@@ -1,0 +1,21 @@
+{% set image_list = images|default([]) %}
+
+<div class="image-carousel" id="{{ carousel_id }}" data-carousel>
+  <div class="carousel-track">
+    {% for image in image_list %}
+      <figure class="carousel-slide" data-carousel-slide{% if not loop.first %} hidden{% endif %}>
+        <img src="{{ image.image_url }}" alt="{{ image.alt_text or image.plant.title }}">
+      </figure>
+    {% endfor %}
+  </div>
+
+  {% if image_list|length > 1 %}
+    <button class="carousel-button carousel-button--prev" type="button" data-carousel-prev aria-label="Previous image">‹</button>
+    <button class="carousel-button carousel-button--next" type="button" data-carousel-next aria-label="Next image">›</button>
+    <div class="carousel-dots" aria-label="Image position">
+      {% for image in image_list %}
+        <span class="carousel-dot{% if loop.first %} active{% endif %}" data-carousel-dot></span>
+      {% endfor %}
+    </div>
+  {% endif %}
+</div>

@@ -1,0 +1,67 @@
+{% set auction = post.active_auction %}
+{% set story = post.display_story %}
+{% set is_liked = post.post_id in liked_post_ids %}
+{% set is_watched = post.plant_id in watched_plant_ids %}
+
+<article class="post-card plant-card" data-post-id="{{ post.post_id }}" data-plant-id="{{ post.plant_id }}">
+  <div class="post-top">
+    <div class="profile-line">
+      <img class="profile-photo" src="{{ post.user.profile_image }}" alt="">
+      <div>
+        <span class="profile-name">{{ post.user.username }}</span>
+        <span class="profile-meta">{{ post.user.city or post.plant.city }} · {{ post.post_type|replace("_", " ")|title }} · {{ post.created_at.strftime("%d %b") }}</span>
+      </div>
+    </div>
+    {% with auction=auction %}
+      {% include "components/auction_badge.html" %}
+    {% endwith %}
+  </div>
+
+  <div class="post-image">
+    {% with images=post.plant.images, carousel_id="carousel-" ~ post.post_id %}
+      {% include "components/image_carousel.html" %}
+    {% endwith %}
+    {% with auction=auction %}
+      {% include "components/bid_chip.html" %}
+    {% endwith %}
+    {% with story=story, story_variant="overlay" %}
+      {% include "components/story_bubble.html" %}
+    {% endwith %}
+  </div>
+
+  <div class="post-body">
+    <div class="post-actions">
+      <div class="action-group">
+        <button class="icon-button metric-button" type="button" aria-label="Like post" aria-pressed="{{ 'true' if is_liked else 'false' }}" data-like-url="{{ url_for('toggle_like', post_id=post.post_id) }}">
+          <span data-like-icon>{{ "♥" if is_liked else "♡" }}</span>
+          <span data-like-count>{{ post.likes|length }}</span>
+        </button>
+        <button class="icon-button metric-button" type="button" aria-label="Open comments" aria-expanded="false" aria-controls="comments-{{ post.post_id }}" data-comment-toggle="comments-{{ post.post_id }}">
+          <span>⌕</span>
+          <span data-comment-button-count>{{ post.comments|length }}</span>
+        </button>
+        <button class="icon-button metric-button watch-button" type="button" aria-label="Watch plant" aria-pressed="{{ 'true' if is_watched else 'false' }}" data-watch-url="{{ url_for('toggle_watchlist', plant_id=post.plant_id) }}">
+          <span>⌑</span>
+          <span data-watch-label>{{ "Watching" if is_watched else "Watch" }}</span>
+        </button>
+        <button class="icon-button" type="button" aria-label="Share post" data-toast="Share flow will connect later">↗</button>
+      </div>
+      {% if auction %}
+        <button class="{{ 'primary-button' if auction.status == 'live' else 'ghost-button' }}" type="button" data-toast="Bid flow coming next">{{ "Enter bid room" if auction.status == "live" else "Watch auction" }}</button>
+      {% endif %}
+    </div>
+
+    <p class="post-copy">
+      <strong>{{ post.user.username }}</strong>
+      {{ post.caption }}
+      {% for tag in post.tag_list %}
+        <a href="#room-feed">#{{ tag }}</a>
+      {% endfor %}
+    </p>
+    <p class="species-line">
+      {{ post.plant.title }} · {{ post.plant.species }}{% if post.plant.age_years %} · {{ post.plant.age_years }} years{% endif %}
+    </p>
+
+    {% include "components/comment_drawer.html" %}
+  </div>
+</article>

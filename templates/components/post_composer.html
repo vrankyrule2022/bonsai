@@ -1,0 +1,48 @@
+{% set variant = composer_variant|default("compact") %}
+
+{% if variant == "compact" %}
+  <form class="composer">
+    <div class="avatar" aria-hidden="true">{{ current_user.avatar_initial }}</div>
+    <input type="text" placeholder="{{ composer.placeholder }}" aria-label="Create a post">
+    <button class="primary-button" type="button" data-room-target="create">Create</button>
+  </form>
+{% else %}
+  <div class="create-board">
+    <div class="upload-zone" style="background-image: linear-gradient(180deg, rgba(255,255,255,.65), rgba(255,255,255,.35)), url('{{ composer.upload_image_url }}');">
+      <div class="upload-copy">
+        <h3>Drop plant photos</h3>
+        <p>Use the strongest image first. The feed should make people slow down before they think about buying.</p>
+        <button class="primary-button" type="button" data-toast="Photo picker will connect to backend later">Choose photos</button>
+      </div>
+    </div>
+
+    <form class="panel create-form">
+      <div class="field">
+        <label for="post-title">Title</label>
+        <input id="post-title" name="title" type="text" placeholder="Shimpaku wiring update">
+      </div>
+      <div class="field">
+        <label for="post-caption">Caption</label>
+        <textarea id="post-caption" name="caption" placeholder="Tell the tree's story..."></textarea>
+      </div>
+      <div class="field">
+        <label for="post-type">Format</label>
+        <select id="post-type" name="post_type">
+          <option value="progress">Progress story</option>
+          <option value="listing">Plant listing</option>
+          <option value="auction">Auction post</option>
+          <option value="care">Care note</option>
+        </select>
+      </div>
+      <label class="toggle-row">
+        <span><strong>Enable auction</strong><span>Add bidding only when the post has enough context.</span></span>
+        <input name="auction_enabled" type="checkbox">
+      </label>
+      <label class="toggle-row">
+        <span><strong>Keep story alive with likes</strong><span>Each new like extends visibility for a little longer.</span></span>
+        <input name="story_extends" type="checkbox" checked>
+      </label>
+      <button class="primary-button" type="button" data-toast="Draft saved">Save draft</button>
+    </form>
+  </div>
+{% endif %}

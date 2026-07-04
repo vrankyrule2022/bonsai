@@ -1,0 +1,5 @@
+{% if auction %}
+  <span class="auction-badge auction-badge--{{ auction.status or 'default' }}">
+    {{ auction.label }}
+  </span>
+{% endif %}

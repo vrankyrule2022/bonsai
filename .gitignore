@@ -1,0 +1,25 @@
+# Python
+__pycache__/
+*.pyc
+
+# Virtual environment
+.venv/
+
+# Mac system files
+.DS_Store
+
+# IDE (PyCharm)
+.idea/
+
+# Environment
+.env
+
+# Database dumps
+*.db
+*.sqlite3
+
+# Logs
+*.log
+
+# Temporary
+temp/

@@ -1,0 +1,21 @@
+<section class="comment-drawer" id="comments-{{ post.post_id }}" hidden>
+  <div class="comment-drawer__head">
+    <h3>Comments</h3>
+    <span data-comment-count>{{ post.comments|length }} total</span>
+  </div>
+
+  <div class="comment-list" data-comment-list>
+    {% for comment in post.comments %}
+      <article class="comment-item">
+        <strong>{{ comment.user.username }}</strong>
+        <p>{{ comment.comment }}</p>
+      </article>
+    {% endfor %}
+  </div>
+
+  <form class="comment-form" data-comment-form="{{ url_for('add_comment', post_id=post.post_id) }}">
+    <label class="sr-only" for="comment-{{ post.post_id }}">Type your comment</label>
+    <input id="comment-{{ post.post_id }}" name="comment" type="text" placeholder="Type your comment..." autocomplete="off">
+    <button class="primary-button" type="submit">Send</button>
+  </form>
+</section>

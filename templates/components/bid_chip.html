@@ -1,0 +1,6 @@
+{% if auction %}
+  <div class="bid-chip">
+    <span>{{ "Current bid" if auction.bids else "Starting bid" }}</span>
+    <strong>{{ auction.current_bid_amount|money }}</strong>
+  </div>
+{% endif %}

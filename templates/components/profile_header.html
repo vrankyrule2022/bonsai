@@ -1,0 +1,15 @@
+<section class="profile-header">
+  <div class="profile-cover" style="background-image: url('{{ profile.cover_image }}');"></div>
+  <div class="profile-summary">
+    <img class="profile-summary__avatar" src="{{ profile.profile_image }}" alt="">
+    <div>
+      <p class="kicker">{{ profile.store_name }}</p>
+      <h2>{{ profile.username }}</h2>
+      <p>{{ profile.bio }}</p>
+      <div class="profile-stats">
+        <span><strong>{{ profile.plants|length }}</strong> Trees</span>
+        <span><strong>{{ profile.posts|length }}</strong> Stories</span>
+      </div>
+    </div>
+  </div>
+</section>

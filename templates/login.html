@@ -1,0 +1,678 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#17382d">
+  <title>Welcome Back | Bonsai Marketplace</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --forest: #17382d;
+      --forest-deep: #0b241c;
+      --moss: #6f8d56;
+      --sage: #dce5d3;
+      --cream: #f6f3e9;
+      --paper: #fffdf7;
+      --ink: #1b2a24;
+      --muted: #69766e;
+      --line: #dfe5dc;
+      --error: #a9382d;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    * {
+      margin: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html {
+      color-scheme: light;
+    }
+
+    body {
+      min-height: 100vh;
+      min-height: 100svh;
+      font-family: "DM Sans", sans-serif;
+      color: var(--ink);
+      background: var(--cream);
+      overflow-x: hidden;
+    }
+
+    button, input {
+      font: inherit;
+    }
+
+    a {
+      color: inherit;
+    }
+
+    .page {
+      min-height: 100vh;
+      min-height: 100svh;
+      display: grid;
+      grid-template-columns: minmax(420px, 1.18fr) minmax(420px, .82fr);
+    }
+
+    .story {
+      position: relative;
+      min-height: 100vh;
+      padding: 38px 44px 46px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      isolation: isolate;
+      overflow: hidden;
+      color: white;
+      background:
+        linear-gradient(180deg, rgba(7, 27, 20, .25), rgba(7, 27, 20, .84)),
+        url("https://images.unsplash.com/photo-1512428813834-c702c7702b78?auto=format&fit=crop&w=1600&q=88") center / cover;
+    }
+
+    .story::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      z-index: -1;
+      opacity: .22;
+      background-image: radial-gradient(rgba(255,255,255,.55) .6px, transparent .6px);
+      background-size: 7px 7px;
+      mask-image: linear-gradient(to bottom, transparent, #000 60%);
+    }
+
+    .story::after {
+      content: "";
+      position: absolute;
+      width: 440px;
+      height: 440px;
+      right: -210px;
+      bottom: -220px;
+      z-index: -1;
+      border: 1px solid rgba(255,255,255,.28);
+      border-radius: 50%;
+      box-shadow: 0 0 0 42px rgba(255,255,255,.04), 0 0 0 84px rgba(255,255,255,.03);
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      width: fit-content;
+      color: white;
+      text-decoration: none;
+      font-weight: 700;
+      letter-spacing: -.01em;
+    }
+
+    .brand-mark {
+      width: 42px;
+      height: 42px;
+      display: grid;
+      place-items: center;
+      border: 1px solid rgba(255,255,255,.35);
+      border-radius: 50% 50% 46% 54%;
+      background: rgba(255,255,255,.12);
+      backdrop-filter: blur(12px);
+      box-shadow: inset 0 1px rgba(255,255,255,.22);
+    }
+
+    .brand-mark svg {
+      width: 23px;
+      height: 23px;
+    }
+
+    .brand-name {
+      font-family: "Playfair Display", serif;
+      font-size: 1.18rem;
+    }
+
+    .story-copy {
+      max-width: 680px;
+      padding: 80px 3vw 3vh;
+    }
+
+    .eyebrow {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 20px;
+      color: #e4eccd;
+      font-size: .73rem;
+      font-weight: 700;
+      letter-spacing: .16em;
+      text-transform: uppercase;
+    }
+
+    .eyebrow::before {
+      content: "";
+      width: 30px;
+      height: 1px;
+      background: currentColor;
+    }
+
+    .story h1 {
+      max-width: 620px;
+      font-family: "Playfair Display", serif;
+      font-size: clamp(3rem, 5.5vw, 5.65rem);
+      line-height: .98;
+      letter-spacing: -.045em;
+      text-wrap: balance;
+    }
+
+    .story h1 em {
+      color: #dce7bd;
+      font-weight: 600;
+    }
+
+    .story-copy > p:last-of-type {
+      max-width: 500px;
+      margin-top: 24px;
+      color: rgba(255,255,255,.78);
+      font-size: 1.02rem;
+      line-height: 1.7;
+    }
+
+    .story-footer {
+      display: flex;
+      align-items: center;
+      gap: 18px;
+      color: rgba(255,255,255,.66);
+      font-size: .8rem;
+    }
+
+    .story-footer span {
+      width: 3px;
+      height: 3px;
+      border-radius: 50%;
+      background: rgba(255,255,255,.6);
+    }
+
+    .auth {
+      position: relative;
+      display: grid;
+      place-items: center;
+      padding: 48px clamp(30px, 5.5vw, 86px);
+      background:
+        radial-gradient(circle at 100% 0%, rgba(111,141,86,.15), transparent 30%),
+        var(--paper);
+    }
+
+    .auth::before {
+      content: "";
+      position: absolute;
+      top: 28px;
+      right: 32px;
+      width: 58px;
+      height: 58px;
+      opacity: .16;
+      background: var(--moss);
+      border-radius: 70% 30% 64% 36% / 54% 58% 42% 46%;
+      transform: rotate(30deg);
+    }
+
+    .form-shell {
+      width: min(100%, 460px);
+    }
+
+    .mobile-brand {
+      display: none;
+      margin-bottom: 48px;
+      color: var(--forest);
+    }
+
+    .mobile-brand .brand-mark {
+      background: var(--forest);
+      border: none;
+    }
+
+    .welcome {
+      margin-bottom: 34px;
+    }
+
+    .welcome .mini-label {
+      margin-bottom: 12px;
+      color: var(--moss);
+      font-size: .72rem;
+      font-weight: 700;
+      letter-spacing: .15em;
+      text-transform: uppercase;
+    }
+
+    .welcome h2 {
+      font-family: "Playfair Display", serif;
+      color: var(--forest-deep);
+      font-size: clamp(2.15rem, 4vw, 3rem);
+      line-height: 1.1;
+      letter-spacing: -.035em;
+    }
+
+    .welcome p {
+      margin-top: 12px;
+      color: var(--muted);
+      line-height: 1.6;
+    }
+
+    .flash {
+      margin-bottom: 22px;
+      padding: 12px 14px;
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      color: #792b25;
+      font-size: .88rem;
+      line-height: 1.45;
+      border: 1px solid #ebc9c5;
+      border-radius: 12px;
+      background: #fff2ef;
+    }
+
+    .field {
+      margin-bottom: 19px;
+    }
+
+    .field-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 8px;
+    }
+
+    label {
+      color: #2e3d36;
+      font-size: .86rem;
+      font-weight: 600;
+    }
+
+    .forgot {
+      color: var(--forest);
+      font-size: .8rem;
+      font-weight: 700;
+      text-decoration: none;
+    }
+
+    .forgot:hover {
+      text-decoration: underline;
+      text-underline-offset: 3px;
+    }
+
+    .input-wrap {
+      position: relative;
+    }
+
+    .input-wrap > svg {
+      position: absolute;
+      top: 50%;
+      left: 15px;
+      width: 19px;
+      height: 19px;
+      color: #879188;
+      transform: translateY(-50%);
+      pointer-events: none;
+    }
+
+    input {
+      width: 100%;
+      height: 54px;
+      padding: 0 46px;
+      color: var(--ink);
+      border: 1px solid var(--line);
+      border-radius: 13px;
+      outline: none;
+      background: rgba(255,255,255,.72);
+      transition: border-color .2s, box-shadow .2s, background .2s;
+    }
+
+    input::placeholder {
+      color: #9ba39d;
+    }
+
+    input:hover {
+      border-color: #bdc8bc;
+    }
+
+    input:focus {
+      border-color: var(--moss);
+      background: white;
+      box-shadow: 0 0 0 4px rgba(111,141,86,.12);
+    }
+
+    .password-toggle {
+      position: absolute;
+      top: 50%;
+      right: 10px;
+      width: 36px;
+      height: 36px;
+      display: grid;
+      place-items: center;
+      color: #718078;
+      border: 0;
+      border-radius: 9px;
+      background: transparent;
+      transform: translateY(-50%);
+      cursor: pointer;
+    }
+
+    .password-toggle:hover {
+      color: var(--forest);
+      background: var(--sage);
+    }
+
+    .password-toggle svg {
+      width: 19px;
+      height: 19px;
+    }
+
+    .remember {
+      margin: 4px 0 24px;
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      width: fit-content;
+      color: var(--muted);
+      font-size: .84rem;
+      cursor: pointer;
+      user-select: none;
+    }
+
+    .remember input {
+      width: 17px;
+      height: 17px;
+      padding: 0;
+      accent-color: var(--forest);
+    }
+
+    .submit {
+      position: relative;
+      width: 100%;
+      height: 55px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      overflow: hidden;
+      color: white;
+      font-weight: 700;
+      border: 0;
+      border-radius: 13px;
+      background: linear-gradient(110deg, var(--forest-deep), #285846, var(--forest-deep));
+      background-size: 220% 100%;
+      box-shadow: 0 12px 28px rgba(23,56,45,.19);
+      cursor: pointer;
+      transition: transform .2s, box-shadow .2s, background-position .4s;
+    }
+
+    .submit:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 16px 34px rgba(23,56,45,.25);
+      background-position: 100% 0;
+    }
+
+    .submit:active {
+      transform: translateY(0);
+    }
+
+    .submit:focus-visible, .password-toggle:focus-visible, a:focus-visible {
+      outline: 3px solid rgba(111,141,86,.42);
+      outline-offset: 3px;
+    }
+
+    .submit svg {
+      width: 18px;
+      height: 18px;
+      transition: transform .25s;
+    }
+
+    .submit:hover svg:not(.spinner) {
+      transform: translateX(4px);
+    }
+
+    .spinner {
+      display: none;
+      animation: spin .7s linear infinite;
+    }
+
+    .submit.loading .spinner {
+      display: block;
+    }
+
+    .submit.loading .arrow {
+      display: none;
+    }
+
+    .signup {
+      margin-top: 27px;
+      color: var(--muted);
+      text-align: center;
+      font-size: .9rem;
+    }
+
+    .signup a {
+      color: var(--forest);
+      font-weight: 700;
+      text-decoration: none;
+    }
+
+    .signup a:hover {
+      text-decoration: underline;
+      text-underline-offset: 3px;
+    }
+
+    .trust {
+      margin-top: 43px;
+      padding-top: 22px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      color: #8b958e;
+      font-size: .73rem;
+      border-top: 1px solid #e8ebe5;
+    }
+
+    .trust svg {
+      width: 15px;
+      height: 15px;
+    }
+
+    @keyframes spin {
+      to { transform: rotate(360deg); }
+    }
+
+    @media (max-width: 920px) {
+      .page {
+        grid-template-columns: 1fr;
+      }
+
+      .story {
+        display: none;
+      }
+
+      .auth {
+        min-height: 100vh;
+        min-height: 100svh;
+        padding: 36px 24px;
+      }
+
+      .mobile-brand {
+        display: inline-flex;
+      }
+    }
+
+    @media (max-width: 480px) {
+      .auth {
+        align-items: start;
+        padding: 26px 20px 32px;
+      }
+
+      .mobile-brand {
+        margin-bottom: 42px;
+      }
+
+      .welcome {
+        margin-bottom: 28px;
+      }
+
+      .welcome h2 {
+        font-size: 2.15rem;
+      }
+
+      input, .submit {
+        height: 52px;
+      }
+
+      .trust {
+        margin-top: 34px;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        scroll-behavior: auto !important;
+        transition-duration: .01ms !important;
+        animation-duration: .01ms !important;
+        animation-iteration-count: 1 !important;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <main class="page">
+    <section class="story" aria-label="Bonsai marketplace introduction">
+      <a class="brand" href="{{ url_for('login') }}" aria-label="Bonsai Marketplace login">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 20v-8m0 2c-1.7-3.6-4.2-5.7-7-6.4.1 3.7 2.3 6.3 7 6.4Zm0-2.4c1.5-3.4 3.8-5.4 7-6.1-.1 3.5-2.1 6-7 6.1Z"/>
+            <path d="M7 20h10M9 23h6"/>
+          </svg>
+        </span>
+        <span class="brand-name">Bonsai Marketplace</span>
+      </a>
+
+      <div class="story-copy">
+        <p class="eyebrow">A marketplace that grows with you</p>
+        <h1>Small trees.<br><em>Endless stories.</em></h1>
+        <p>Discover exceptional bonsai, meet passionate growers, and give a living work of art its next home.</p>
+      </div>
+
+      <div class="story-footer" aria-label="Marketplace highlights">
+        <p>Curated growers</p><span></span><p>Secure community</p><span></span><p>Made for enthusiasts</p>
+      </div>
+    </section>
+
+    <section class="auth" aria-labelledby="login-title">
+      <div class="form-shell">
+        <a class="brand mobile-brand" href="{{ url_for('login') }}" aria-label="Bonsai Marketplace login">
+          <span class="brand-mark" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M12 20v-8m0 2c-1.7-3.6-4.2-5.7-7-6.4.1 3.7 2.3 6.3 7 6.4Zm0-2.4c1.5-3.4 3.8-5.4 7-6.1-.1 3.5-2.1 6-7 6.1Z"/>
+              <path d="M7 20h10M9 23h6"/>
+            </svg>
+          </span>
+          <span class="brand-name">Bonsai Marketplace</span>
+        </a>
+
+        <header class="welcome">
+          <p class="mini-label">Member access</p>
+          <h2 id="login-title">Welcome back.</h2>
+          <p>Sign in to tend your store and discover what’s growing.</p>
+        </header>
+
+        {% with messages = get_flashed_messages() %}
+          {% if messages %}
+            {% for message in messages %}
+              <div class="flash" role="alert">
+                <span aria-hidden="true">●</span>
+                <span>{{ message }}</span>
+              </div>
+            {% endfor %}
+          {% endif %}
+        {% endwith %}
+
+        <form method="POST" action="{{ url_for('login') }}" id="loginForm">
+          <div class="field">
+            <div class="field-top">
+              <label for="username">Username or email</label>
+            </div>
+            <div class="input-wrap">
+              <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="12" cy="8" r="4"/><path d="M4.5 21a7.5 7.5 0 0 1 15 0"/>
+              </svg>
+              <input id="username" name="username" type="text" autocomplete="username" placeholder="Enter your username or email" required autofocus>
+            </div>
+          </div>
+
+          <div class="field">
+            <div class="field-top">
+              <label for="password">Password</label>
+              <a class="forgot" href="{{ url_for('forgot_password') }}">Forgot password?</a>
+            </div>
+            <div class="input-wrap">
+              <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="4" y="10" width="16" height="11" rx="3"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/>
+              </svg>
+              <input id="password" name="password" type="password" autocomplete="current-password" placeholder="Enter your password" required>
+              <button class="password-toggle" type="button" aria-label="Show password" aria-pressed="false">
+                <svg class="eye-open" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M2.5 12s3.5-6 9.5-6 9.5 6 9.5 6-3.5 6-9.5 6-9.5-6-9.5-6Z"/><circle cx="12" cy="12" r="2.5"/>
+                </svg>
+              </button>
+            </div>
+          </div>
+
+          <label class="remember" for="remember">
+            <input id="remember" name="remember" type="checkbox" value="1">
+            <span>Keep me signed in on this device</span>
+          </label>
+
+          <button class="submit" type="submit">
+            <span class="button-label">Sign in to your account</span>
+            <svg class="arrow" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M5 12h14m-5-5 5 5-5 5"/>
+            </svg>
+            <svg class="spinner" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <circle cx="12" cy="12" r="9" opacity=".25"/><path d="M21 12a9 9 0 0 0-9-9"/>
+            </svg>
+          </button>
+        </form>
+
+        <p class="signup">New to the community? <a id="registerLink" href="{{ url_for('register') }}">Create an account</a></p>
+
+        <div class="trust">
+          <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 22s8-3.5 8-10V5l-8-3-8 3v7c0 6.5 8 10 8 10Z"/><path d="m9 12 2 2 4-4"/>
+          </svg>
+          <span>Your details are protected and never shared.</span>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    const form = document.getElementById("loginForm");
+    const submitButton = form.querySelector(".submit");
+    const submitLabel = submitButton.querySelector(".button-label");
+    const password = document.getElementById("password");
+    const passwordToggle = document.querySelector(".password-toggle");
+    passwordToggle.addEventListener("click", () => {
+      const isVisible = password.type === "text";
+      password.type = isVisible ? "password" : "text";
+      passwordToggle.setAttribute("aria-pressed", String(!isVisible));
+      passwordToggle.setAttribute("aria-label", isVisible ? "Show password" : "Hide password");
+      password.focus({ preventScroll: true });
+    });
+
+    form.addEventListener("submit", () => {
+      submitButton.classList.add("loading");
+      submitButton.disabled = true;
+      submitLabel.textContent = "Signing you in…";
+    });
+  </script>
+</body>
+</html>

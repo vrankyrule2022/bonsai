@@ -1,0 +1,7 @@
+<article class="notification-item notification-item--{{ notification.kind|default('general') }}">
+  <span class="notification-dot" aria-hidden="true"></span>
+  <div>
+    <strong>{{ notification.message }}</strong>
+    <span>{{ notification.created_at.strftime("%d %b, %I:%M %p") if notification.created_at else "" }}</span>
+  </div>
+</article>

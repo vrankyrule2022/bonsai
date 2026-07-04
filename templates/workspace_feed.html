@@ -1,0 +1,1141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#061912">
+  <title>Bonsai Social Feed</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:ital,wght@0,600;0,700;1,600&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --forest-950: #061912;
+      --forest-900: #0a241b;
+      --forest-800: #103628;
+      --forest-700: #1d5944;
+      --moss: #7f9562;
+      --mint: #dfeab8;
+      --cream: #f5f1e6;
+      --paper: #fffdf7;
+      --ink: #16251f;
+      --muted: #6e7d74;
+      --line: rgba(19, 50, 39, .12);
+      --shadow: 0 24px 70px rgba(8, 31, 22, .12);
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    * { margin: 0; }
+    html { color-scheme: light; scroll-behavior: smooth; }
+
+    body {
+      min-width: 320px;
+      min-height: 100vh;
+      color: var(--ink);
+      font-family: "DM Sans", sans-serif;
+      background: linear-gradient(90deg, var(--forest-950) 0 92px, var(--cream) 92px);
+      overflow-x: hidden;
+    }
+
+    button, input, textarea, select { font: inherit; }
+    button, a { -webkit-tap-highlight-color: transparent; }
+    button { cursor: pointer; }
+    a { color: inherit; text-decoration: none; }
+    img { display: block; width: 100%; }
+    svg { width: 20px; height: 20px; }
+    :focus-visible { outline: 3px solid rgba(126,149,98,.35); outline-offset: 3px; }
+
+    .sr-only {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+      white-space: nowrap;
+      border: 0;
+    }
+
+    .workspace {
+      min-height: 100vh;
+      display: grid;
+      grid-template-columns: 92px minmax(0, 1fr);
+    }
+
+    .sidebar {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      height: 100vh;
+      padding: 18px 12px;
+      display: grid;
+      grid-template-rows: auto 1fr auto;
+      color: white;
+      background: var(--forest-950);
+      border-right: 1px solid rgba(255,255,255,.09);
+    }
+
+    .brand-mark,
+    .avatar,
+    .side-link,
+    .icon-button {
+      display: grid;
+      place-items: center;
+    }
+
+    .brand-mark {
+      width: 50px;
+      height: 50px;
+      margin-inline: auto;
+      color: var(--mint);
+      border: 1px solid rgba(255,255,255,.22);
+      border-radius: 50% 50% 45% 55%;
+      background: rgba(255,255,255,.08);
+      box-shadow: inset 0 1px rgba(255,255,255,.22);
+    }
+
+    .brand-mark svg { width: 26px; height: 26px; }
+
+    .side-nav {
+      align-self: center;
+      display: grid;
+      gap: 14px;
+    }
+
+    .side-link {
+      position: relative;
+      width: 68px;
+      min-height: 64px;
+      gap: 7px;
+      color: rgba(255,255,255,.62);
+      border: 0;
+      border-radius: 18px;
+      background: transparent;
+      transition: color .2s, background .2s, transform .2s;
+    }
+
+    .side-link:hover,
+    .side-link.active {
+      color: white;
+      background: rgba(255,255,255,.1);
+      transform: translateY(-1px);
+    }
+
+    .side-link.active::before {
+      content: "";
+      position: absolute;
+      left: -12px;
+      top: 14px;
+      bottom: 14px;
+      width: 3px;
+      border-radius: 999px;
+      background: var(--mint);
+    }
+
+    .side-link span:last-child {
+      font-size: .64rem;
+      font-weight: 800;
+      line-height: 1;
+    }
+
+    .side-bottom {
+      display: grid;
+      justify-items: center;
+      gap: 12px;
+    }
+
+    .avatar {
+      width: 48px;
+      height: 48px;
+      overflow: hidden;
+      color: var(--forest-950);
+      font-weight: 800;
+      border-radius: 16px;
+      background: var(--mint);
+    }
+
+    .avatar img { height: 100%; object-fit: cover; }
+
+    .logout {
+      width: 44px;
+      height: 40px;
+      display: grid;
+      place-items: center;
+      color: rgba(255,255,255,.56);
+      border-radius: 14px;
+    }
+
+    .logout:hover {
+      color: white;
+      background: rgba(255,255,255,.09);
+    }
+
+    .canvas {
+      position: relative;
+      min-width: 0;
+      min-height: 100vh;
+      background:
+        radial-gradient(circle at 92% 8%, rgba(29,89,68,.12), transparent 27%),
+        radial-gradient(circle at 15% 70%, rgba(223,234,184,.38), transparent 29%),
+        var(--cream);
+    }
+
+    .canvas::before {
+      content: "";
+      position: fixed;
+      inset: 0 0 0 92px;
+      opacity: .23;
+      background-image: radial-gradient(rgba(16,54,40,.3) .65px, transparent .65px);
+      background-size: 12px 12px;
+      mask-image: linear-gradient(180deg, #000, transparent 64%);
+      pointer-events: none;
+    }
+
+    .room {
+      position: relative;
+      z-index: 1;
+      min-height: 100vh;
+      padding: clamp(28px, 4vw, 56px) clamp(20px, 5vw, 78px) 72px;
+      display: none;
+    }
+
+    .room.active {
+      display: block;
+      animation: roomIn .28s ease both;
+    }
+
+    @keyframes roomIn {
+      from { opacity: 0; transform: translateY(12px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .room-shell {
+      width: min(1160px, 100%);
+      margin-inline: auto;
+    }
+
+    .room-head {
+      margin-bottom: 28px;
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 24px;
+    }
+
+    .kicker {
+      margin-bottom: 10px;
+      color: var(--forest-700);
+      font-size: .72rem;
+      font-weight: 800;
+      letter-spacing: .16em;
+      text-transform: uppercase;
+    }
+
+    .room-title {
+      color: var(--forest-950);
+      font-family: "Playfair Display", serif;
+      font-size: clamp(2.45rem, 5vw, 4.85rem);
+      line-height: .95;
+      letter-spacing: -.04em;
+      text-wrap: balance;
+    }
+
+    .room-lede {
+      max-width: 640px;
+      margin-top: 14px;
+      color: var(--muted);
+      line-height: 1.65;
+    }
+
+    .primary-button,
+    .ghost-button {
+      min-height: 44px;
+      padding: 0 16px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      font-weight: 800;
+      border-radius: 14px;
+      transition: transform .2s, box-shadow .2s, background .2s;
+    }
+
+    .primary-button {
+      color: white;
+      border: 1px solid rgba(255,255,255,.24);
+      background: linear-gradient(135deg, var(--forest-950), var(--forest-700));
+      box-shadow: 0 14px 34px rgba(8,31,22,.22);
+    }
+
+    .ghost-button {
+      color: var(--forest-800);
+      border: 1px solid var(--line);
+      background: rgba(255,255,255,.62);
+    }
+
+    .primary-button:hover,
+    .ghost-button:hover { transform: translateY(-2px); }
+
+    .feed-layout {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 310px;
+      gap: 28px;
+      align-items: start;
+    }
+
+    .composer {
+      margin-bottom: 24px;
+      padding: 16px;
+      display: grid;
+      grid-template-columns: 48px 1fr auto;
+      align-items: center;
+      gap: 14px;
+      border: 1px solid rgba(255,255,255,.78);
+      border-radius: 22px;
+      background: rgba(255,255,255,.68);
+      box-shadow: var(--shadow);
+      backdrop-filter: blur(20px);
+    }
+
+    .composer input {
+      width: 100%;
+      min-width: 0;
+      height: 46px;
+      padding: 0 16px;
+      color: var(--ink);
+      border: 1px solid var(--line);
+      border-radius: 15px;
+      outline: 0;
+      background: rgba(255,255,255,.8);
+    }
+
+    .feed-stack { display: grid; gap: 26px; }
+
+    .post-card,
+    .panel {
+      border: 1px solid rgba(255,255,255,.8);
+      background: rgba(255,255,255,.72);
+      box-shadow: var(--shadow);
+      backdrop-filter: blur(18px);
+    }
+
+    .post-card {
+      overflow: hidden;
+      border-radius: 28px;
+    }
+
+    .post-top {
+      padding: 18px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .profile-line {
+      min-width: 0;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .profile-photo {
+      width: 46px;
+      height: 46px;
+      flex: 0 0 auto;
+      object-fit: cover;
+      border-radius: 15px;
+      background: var(--mint);
+    }
+
+    .profile-name {
+      display: block;
+      color: var(--forest-950);
+      font-weight: 800;
+    }
+
+    .profile-meta {
+      display: block;
+      margin-top: 2px;
+      color: var(--muted);
+      font-size: .74rem;
+    }
+
+    .auction-badge {
+      padding: 8px 11px;
+      color: var(--forest-800);
+      font-size: .68rem;
+      font-weight: 800;
+      white-space: nowrap;
+      border: 1px solid rgba(29,89,68,.18);
+      border-radius: 999px;
+      background: var(--mint);
+    }
+
+    .auction-badge--live {
+      color: white;
+      background: linear-gradient(135deg, var(--forest-800), var(--forest-700));
+    }
+
+    .post-image {
+      position: relative;
+      overflow: hidden;
+      background: #dbe3d1;
+    }
+
+    .image-carousel,
+    .carousel-track,
+    .carousel-slide {
+      position: relative;
+      width: 100%;
+    }
+
+    .carousel-slide img {
+      width: 100%;
+      height: min(68vh, 720px);
+      min-height: 420px;
+      object-fit: cover;
+    }
+
+    .carousel-button {
+      position: absolute;
+      top: 50%;
+      z-index: 3;
+      width: 42px;
+      height: 42px;
+      display: grid;
+      place-items: center;
+      color: white;
+      border: 1px solid rgba(255,255,255,.28);
+      border-radius: 50%;
+      background: rgba(6,25,18,.48);
+      transform: translateY(-50%);
+      backdrop-filter: blur(12px);
+    }
+
+    .carousel-button--prev { left: 16px; }
+    .carousel-button--next { right: 16px; }
+
+    .carousel-dots {
+      position: absolute;
+      left: 50%;
+      bottom: 18px;
+      z-index: 3;
+      display: flex;
+      gap: 7px;
+      transform: translateX(-50%);
+    }
+
+    .carousel-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: rgba(255,255,255,.52);
+    }
+
+    .carousel-dot.active { background: white; }
+
+    .story-life,
+    .bid-chip {
+      position: absolute;
+      z-index: 4;
+      color: white;
+      border: 1px solid rgba(255,255,255,.22);
+      border-radius: 14px;
+      background: rgba(6,25,18,.58);
+      backdrop-filter: blur(14px);
+    }
+
+    .story-life {
+      right: 18px;
+      bottom: 18px;
+      padding: 10px 13px;
+      font-size: .72rem;
+      font-weight: 800;
+    }
+
+    .story-life span,
+    .story-life strong {
+      display: block;
+    }
+
+    .story-life strong { margin-top: 2px; }
+
+    .bid-chip {
+      left: 18px;
+      bottom: 18px;
+      padding: 11px 14px;
+      min-width: 118px;
+    }
+
+    .bid-chip span {
+      display: block;
+      color: rgba(255,255,255,.68);
+      font-size: .62rem;
+      font-weight: 800;
+      letter-spacing: .08em;
+      text-transform: uppercase;
+    }
+
+    .bid-chip strong {
+      display: block;
+      margin-top: 3px;
+      font-size: 1rem;
+    }
+
+    .post-body { padding: 18px 20px 20px; }
+
+    .post-actions {
+      margin-bottom: 15px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+    }
+
+    .action-group { display: flex; gap: 8px; }
+
+    .icon-button {
+      min-width: 42px;
+      height: 42px;
+      padding: 0 10px;
+      color: var(--forest-800);
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      background: rgba(255,255,255,.74);
+      transition: color .2s, background .2s, transform .2s;
+    }
+
+    .icon-button:hover { transform: translateY(-2px); }
+    .icon-button[aria-pressed="true"] { color: #9d302a; background: #ffe9df; }
+    .metric-button { display: inline-flex; gap: 6px; white-space: nowrap; }
+    .metric-button span:last-child { font-size: .68rem; font-weight: 800; }
+    .watch-button[aria-pressed="true"] { color: var(--forest-950); background: var(--mint); }
+
+    .post-copy { line-height: 1.65; }
+    .post-copy strong { color: var(--forest-950); }
+    .post-copy a { color: var(--forest-700); font-weight: 800; }
+
+    .species-line {
+      margin-top: 8px;
+      color: var(--muted);
+      font-size: .82rem;
+      font-style: italic;
+    }
+
+    .comment-drawer {
+      max-height: 0;
+      overflow: hidden;
+      opacity: 0;
+      transition: max-height .32s ease, opacity .24s ease, margin-top .24s ease;
+    }
+
+    .comment-drawer.open {
+      max-height: 520px;
+      margin-top: 18px;
+      opacity: 1;
+    }
+
+    .comment-drawer__head {
+      padding-top: 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      border-top: 1px solid var(--line);
+    }
+
+    .comment-drawer__head h3 {
+      color: var(--forest-950);
+      font-family: "Playfair Display", serif;
+      font-size: 1.25rem;
+    }
+
+    .comment-drawer__head span {
+      color: var(--muted);
+      font-size: .78rem;
+      font-weight: 700;
+    }
+
+    .comment-list {
+      margin-top: 12px;
+      display: grid;
+      gap: 10px;
+    }
+
+    .comment-item {
+      padding: 11px 12px;
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      background: rgba(255,255,255,.58);
+    }
+
+    .comment-item strong {
+      display: block;
+      color: var(--forest-800);
+      font-size: .84rem;
+    }
+
+    .comment-item p {
+      margin-top: 4px;
+      color: var(--muted);
+      font-size: .86rem;
+      line-height: 1.45;
+    }
+
+    .comment-form {
+      margin-top: 12px;
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 10px;
+    }
+
+    .comment-form input {
+      min-width: 0;
+      height: 44px;
+      padding: 0 13px;
+      color: var(--ink);
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      background: rgba(255,255,255,.78);
+      outline: 0;
+    }
+
+    .right-rail {
+      position: sticky;
+      top: 28px;
+      display: grid;
+      gap: 18px;
+    }
+
+    .panel {
+      padding: 20px;
+      border-radius: 24px;
+    }
+
+    .panel h3 {
+      color: var(--forest-950);
+      font-family: "Playfair Display", serif;
+      font-size: 1.32rem;
+      letter-spacing: -.02em;
+    }
+
+    .panel p {
+      margin-top: 8px;
+      color: var(--muted);
+      font-size: .84rem;
+      line-height: 1.55;
+    }
+
+    .mini-list {
+      margin-top: 16px;
+      display: grid;
+      gap: 12px;
+    }
+
+    .story-bubble {
+      display: grid;
+      grid-template-columns: 44px 1fr auto;
+      align-items: center;
+      gap: 11px;
+      min-width: 0;
+    }
+
+    .story-bubble img {
+      width: 44px;
+      height: 44px;
+      object-fit: cover;
+      border-radius: 14px;
+    }
+
+    .story-bubble strong {
+      display: block;
+      color: var(--forest-950);
+      font-size: .86rem;
+    }
+
+    .story-bubble span {
+      display: block;
+      margin-top: 2px;
+      color: var(--muted);
+      font-size: .72rem;
+    }
+
+    .story-bubble button {
+      min-height: 32px;
+      padding: 0 10px;
+      color: var(--forest-800);
+      font-size: .68rem;
+      font-weight: 800;
+      border: 1px solid var(--line);
+      border-radius: 11px;
+      background: rgba(255,255,255,.75);
+    }
+
+    .notification-item {
+      display: grid;
+      grid-template-columns: 10px 1fr;
+      gap: 10px;
+      align-items: start;
+    }
+
+    .notification-dot {
+      width: 8px;
+      height: 8px;
+      margin-top: 6px;
+      border-radius: 50%;
+      background: var(--forest-700);
+    }
+
+    .notification-item strong {
+      display: block;
+      color: var(--forest-950);
+      font-size: .82rem;
+      line-height: 1.35;
+    }
+
+    .notification-item span {
+      display: block;
+      margin-top: 3px;
+      color: var(--muted);
+      font-size: .7rem;
+    }
+
+    .create-board {
+      display: grid;
+      grid-template-columns: .9fr 1.1fr;
+      gap: 24px;
+      align-items: start;
+    }
+
+    .upload-zone {
+      min-height: 520px;
+      padding: 20px;
+      display: grid;
+      place-items: center;
+      text-align: center;
+      border: 1px dashed rgba(29,89,68,.28);
+      border-radius: 30px;
+      background-position: center;
+      background-size: cover;
+      box-shadow: var(--shadow);
+    }
+
+    .upload-copy {
+      width: min(360px, 100%);
+      padding: 24px;
+      border: 1px solid rgba(255,255,255,.72);
+      border-radius: 22px;
+      background: rgba(255,253,247,.86);
+      backdrop-filter: blur(18px);
+    }
+
+    .upload-copy h3 {
+      color: var(--forest-950);
+      font-family: "Playfair Display", serif;
+      font-size: 1.7rem;
+    }
+
+    .upload-copy p {
+      margin-top: 9px;
+      color: var(--muted);
+      line-height: 1.55;
+    }
+
+    .create-form {
+      display: grid;
+      gap: 14px;
+    }
+
+    .field {
+      display: grid;
+      gap: 7px;
+    }
+
+    .field label {
+      color: var(--forest-800);
+      font-size: .74rem;
+      font-weight: 800;
+      letter-spacing: .08em;
+      text-transform: uppercase;
+    }
+
+    .field input,
+    .field textarea,
+    .field select {
+      width: 100%;
+      min-width: 0;
+      color: var(--ink);
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      padding: 13px 14px;
+      outline: 0;
+      background: rgba(255,255,255,.76);
+    }
+
+    .field textarea {
+      min-height: 150px;
+      resize: vertical;
+      line-height: 1.5;
+    }
+
+    .toggle-row {
+      padding: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      background: rgba(255,255,255,.64);
+    }
+
+    .toggle-row strong { display: block; color: var(--forest-950); }
+    .toggle-row span span { display: block; margin-top: 3px; color: var(--muted); font-size: .8rem; }
+    .toggle-row input { width: 44px; height: 24px; accent-color: var(--forest-700); }
+
+    .profile-header {
+      overflow: hidden;
+      border: 1px solid rgba(255,255,255,.8);
+      border-radius: 28px;
+      background: rgba(255,255,255,.72);
+      box-shadow: var(--shadow);
+    }
+
+    .profile-cover {
+      min-height: 230px;
+      background-position: center;
+      background-size: cover;
+    }
+
+    .profile-summary {
+      padding: 20px;
+      display: flex;
+      gap: 16px;
+      align-items: flex-start;
+    }
+
+    .profile-summary__avatar {
+      width: 90px;
+      height: 90px;
+      object-fit: cover;
+      border-radius: 22px;
+    }
+
+    .profile-summary h2 {
+      color: var(--forest-950);
+      font-family: "Playfair Display", serif;
+      font-size: 2rem;
+    }
+
+    .profile-summary p:not(.kicker) {
+      color: var(--muted);
+      line-height: 1.55;
+    }
+
+    .profile-stats {
+      margin-top: 12px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      color: var(--muted);
+      font-size: .82rem;
+    }
+
+    .profile-stats strong { color: var(--forest-800); }
+
+    .toast {
+      position: fixed;
+      left: calc(92px + (100vw - 92px) / 2);
+      bottom: 28px;
+      z-index: 50;
+      padding: 12px 17px;
+      color: white;
+      font-size: .8rem;
+      border: 1px solid rgba(255,255,255,.18);
+      border-radius: 14px;
+      background: var(--forest-900);
+      box-shadow: 0 16px 44px rgba(5,22,16,.32);
+      opacity: 0;
+      transform: translate(-50%, 18px);
+      pointer-events: none;
+      transition: opacity .25s, transform .25s;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translate(-50%, 0);
+    }
+
+    @media (max-width: 1050px) {
+      .feed-layout,
+      .create-board { grid-template-columns: 1fr; }
+      .right-rail { position: static; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+
+    @media (max-width: 700px) {
+      body { background: linear-gradient(90deg, var(--forest-950) 0 74px, var(--cream) 74px); }
+      .workspace { grid-template-columns: 74px minmax(0, 1fr); }
+      .sidebar { padding: 14px 7px; }
+      .brand-mark,
+      .avatar { width: 44px; height: 44px; }
+      .side-link { width: 60px; min-height: 58px; border-radius: 16px; }
+      .side-link.active::before { left: -7px; }
+      .side-link span:last-child { display: none; }
+      .canvas::before { inset: 0 0 0 74px; }
+      .room { padding: 24px 16px 50px; }
+      .room-head { align-items: flex-start; flex-direction: column; }
+      .composer { grid-template-columns: 44px 1fr; }
+      .composer .primary-button { grid-column: 1 / -1; width: 100%; }
+      .post-top,
+      .post-actions { align-items: flex-start; flex-direction: column; }
+      .action-group { flex-wrap: wrap; }
+      .carousel-slide img { min-height: 330px; height: 58vh; }
+      .right-rail { grid-template-columns: 1fr; }
+      .auction-badge { white-space: normal; }
+      .bid-chip { left: 12px; bottom: 12px; }
+      .story-life { right: 12px; bottom: 12px; max-width: 45%; }
+      .comment-form { grid-template-columns: 1fr; }
+      .toast { left: calc(74px + (100vw - 74px) / 2); width: min(320px, calc(100vw - 96px)); }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        scroll-behavior: auto !important;
+        animation-duration: .01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: .01ms !important;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <div class="workspace">
+    {% include "components/left_rail.html" %}
+
+    <main class="canvas">
+      <section class="room" id="room-watchlist" data-room="watchlist" aria-labelledby="watchlist-title">
+        <div class="room-shell">
+          <header class="room-head">
+            <div>
+              <p class="kicker">Watchlist</p>
+              <h1 class="room-title" id="watchlist-title">Trees you are following</h1>
+              <p class="room-lede">Saved plants, live auctions, and progress stories stay in one workspace without creating another page.</p>
+            </div>
+          </header>
+
+          <div class="feed-stack">
+            {% if watched_posts %}
+              {% for post in watched_posts %}
+                {% include "components/plant_card.html" %}
+              {% endfor %}
+            {% else %}
+              <section class="panel">
+                <h3>No watched plants yet</h3>
+                <p>Press Watch on a plant card and it will appear here after the database saves it.</p>
+              </section>
+            {% endif %}
+          </div>
+        </div>
+      </section>
+
+      <section class="room active" id="room-feed" data-room="feed" aria-labelledby="feed-title">
+        <div class="room-shell">
+          <header class="room-head">
+            <div>
+              <p class="kicker">Community feed</p>
+              <h1 class="room-title" id="feed-title">Today in bonsai</h1>
+              <p class="room-lede">A social feed for progress updates, styling stories, comments, likes, and auctions that emerge naturally from the community.</p>
+            </div>
+          </header>
+
+          <div class="feed-layout">
+            <div>
+              {% with composer_variant="compact" %}
+                {% include "components/post_composer.html" %}
+              {% endwith %}
+
+              <div class="feed-stack">
+                {% for post in posts %}
+                  {% include "components/plant_card.html" %}
+                {% endfor %}
+              </div>
+            </div>
+
+            <aside class="right-rail" aria-label="Feed context">
+              <section class="panel">
+                <h3>Welcome back, {{ current_user.username }}</h3>
+                <p>This is the social side of Bonsai Marketplace: people fall in love with the tree first, and commerce comes second.</p>
+              </section>
+              <section class="panel">
+                <h3>Stories still growing</h3>
+                <div class="mini-list">
+                  {% for story in stories %}
+                    {% include "components/story_bubble.html" %}
+                  {% endfor %}
+                </div>
+              </section>
+              <section class="panel">
+                <h3>Activity</h3>
+                <div class="mini-list">
+                  {% for notification in notifications %}
+                    {% include "components/notification_item.html" %}
+                  {% endfor %}
+                </div>
+              </section>
+            </aside>
+          </div>
+        </div>
+      </section>
+
+      <section class="room" id="room-create" data-room="create" aria-labelledby="create-title">
+        <div class="room-shell">
+          <header class="room-head">
+            <div>
+              <p class="kicker">Create</p>
+              <h1 class="room-title" id="create-title">Start with the tree</h1>
+              <p class="room-lede">Upload the photograph, write the story, then decide whether it remains a post, becomes a listing, or opens for auction.</p>
+            </div>
+          </header>
+
+          {% with composer_variant="full" %}
+            {% include "components/post_composer.html" %}
+          {% endwith %}
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    const rooms = document.querySelectorAll("[data-room]");
+    const roomButtons = document.querySelectorAll("[data-room-target]");
+    const toast = document.getElementById("toast");
+    let toastTimer;
+
+    const showToast = (message) => {
+      toast.textContent = message;
+      toast.classList.add("show");
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => toast.classList.remove("show"), 2400);
+    };
+
+    const activateRoom = (name) => {
+      rooms.forEach((room) => room.classList.toggle("active", room.dataset.room === name));
+      roomButtons.forEach((button) => button.classList.toggle("active", button.dataset.roomTarget === name));
+      document.title = `Bonsai Social ${name === "create" ? "Create" : "Feed"}`;
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    };
+
+    roomButtons.forEach((button) => {
+      button.addEventListener("click", () => activateRoom(button.dataset.roomTarget));
+    });
+
+    document.querySelectorAll("[data-toast]").forEach((control) => {
+      control.addEventListener("click", () => showToast(control.dataset.toast));
+    });
+
+    document.querySelectorAll("[data-like-url]").forEach((button) => {
+      button.addEventListener("click", () => {
+        fetch(button.dataset.likeUrl, { method: "POST" })
+          .then((response) => response.json())
+          .then((data) => {
+            if (data.error) throw new Error(data.error);
+            button.setAttribute("aria-pressed", String(data.liked));
+            button.querySelector("[data-like-icon]").textContent = data.liked ? "♥" : "♡";
+            button.querySelector("[data-like-count]").textContent = data.like_count;
+            showToast(data.liked ? "Liked and saved to the database" : "Like removed");
+          })
+          .catch((error) => showToast(error.message || "Could not update like"));
+      });
+    });
+
+    document.querySelectorAll("[data-watch-url]").forEach((button) => {
+      button.addEventListener("click", () => {
+        fetch(button.dataset.watchUrl, { method: "POST" })
+          .then((response) => response.json())
+          .then((data) => {
+            if (data.error) throw new Error(data.error);
+            button.setAttribute("aria-pressed", String(data.watched));
+            button.querySelector("[data-watch-label]").textContent = data.watched ? "Watching" : "Watch";
+            showToast(data.watched ? "Added to Watchlist" : "Removed from Watchlist");
+          })
+          .catch((error) => showToast(error.message || "Could not update Watchlist"));
+      });
+    });
+
+    document.querySelectorAll("[data-comment-toggle]").forEach((button) => {
+      button.addEventListener("click", () => {
+        const drawer = document.getElementById(button.dataset.commentToggle);
+        const opening = drawer.hasAttribute("hidden");
+        button.setAttribute("aria-expanded", String(opening));
+
+        if (opening) {
+          drawer.hidden = false;
+          requestAnimationFrame(() => drawer.classList.add("open"));
+        } else {
+          drawer.classList.remove("open");
+          setTimeout(() => { drawer.hidden = true; }, 320);
+        }
+      });
+    });
+
+    document.querySelectorAll("[data-comment-form]").forEach((form) => {
+      form.addEventListener("submit", (event) => {
+        event.preventDefault();
+        const input = form.querySelector("input[name='comment']");
+        const comment = input.value.trim();
+        if (!comment) return;
+
+        fetch(form.dataset.commentForm, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ comment })
+        })
+          .then((response) => response.json())
+          .then((data) => {
+            if (data.error) throw new Error(data.error);
+            const drawer = form.closest(".comment-drawer");
+            const list = drawer.querySelector("[data-comment-list]");
+            const item = document.createElement("article");
+            const author = document.createElement("strong");
+            const body = document.createElement("p");
+            item.className = "comment-item";
+            author.textContent = data.comment.username;
+            body.textContent = data.comment.text;
+            item.append(author, body);
+            list.appendChild(item);
+            drawer.querySelector("[data-comment-count]").textContent = `${data.comment_count} total`;
+            const postCard = form.closest("[data-post-id]");
+            postCard.querySelector("[data-comment-button-count]").textContent = data.comment_count;
+            input.value = "";
+            showToast("Comment saved");
+          })
+          .catch((error) => showToast(error.message || "Could not save comment"));
+      });
+    });
+
+    document.querySelectorAll("[data-carousel]").forEach((carousel) => {
+      const slides = [...carousel.querySelectorAll("[data-carousel-slide]")];
+      const dots = [...carousel.querySelectorAll("[data-carousel-dot]")];
+      const prev = carousel.querySelector("[data-carousel-prev]");
+      const next = carousel.querySelector("[data-carousel-next]");
+      let index = 0;
+
+      const showSlide = (nextIndex) => {
+        index = (nextIndex + slides.length) % slides.length;
+        slides.forEach((slide, slideIndex) => { slide.hidden = slideIndex !== index; });
+        dots.forEach((dot, dotIndex) => dot.classList.toggle("active", dotIndex === index));
+      };
+
+      if (prev && next) {
+        prev.addEventListener("click", () => showSlide(index - 1));
+        next.addEventListener("click", () => showSlide(index + 1));
+      }
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,652 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#17382d">
+  <title>Create Account | Bonsai Marketplace</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,600;0,700;1,600&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --forest: #17382d;
+      --forest-deep: #0b241c;
+      --moss: #6f8d56;
+      --sage: #dce5d3;
+      --cream: #f6f3e9;
+      --paper: #fffdf7;
+      --ink: #1b2a24;
+      --muted: #69766e;
+      --line: #dfe5dc;
+      --error: #a9382d;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    * { margin: 0; -webkit-tap-highlight-color: transparent; }
+
+    body {
+      min-height: 100vh;
+      min-height: 100svh;
+      color: var(--ink);
+      font-family: "DM Sans", sans-serif;
+      background: var(--cream);
+      overflow-x: hidden;
+    }
+
+    button, input { font: inherit; }
+    a { color: inherit; }
+
+    .page {
+      min-height: 100vh;
+      min-height: 100svh;
+      display: grid;
+      grid-template-columns: minmax(420px, 1.05fr) minmax(500px, .95fr);
+    }
+
+    .story {
+      position: sticky;
+      top: 0;
+      height: 100vh;
+      height: 100svh;
+      padding: 38px 44px 46px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      isolation: isolate;
+      overflow: hidden;
+      color: white;
+      background:
+        linear-gradient(180deg, rgba(7,27,20,.2), rgba(7,27,20,.86)),
+        url("https://images.unsplash.com/photo-1512428813834-c702c7702b78?auto=format&fit=crop&w=1600&q=88") center / cover;
+    }
+
+    .story::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      z-index: -1;
+      opacity: .22;
+      background-image: radial-gradient(rgba(255,255,255,.55) .6px, transparent .6px);
+      background-size: 7px 7px;
+      mask-image: linear-gradient(to bottom, transparent, #000 60%);
+    }
+
+    .story::after {
+      content: "";
+      position: absolute;
+      right: -210px;
+      bottom: -220px;
+      z-index: -1;
+      width: 440px;
+      height: 440px;
+      border: 1px solid rgba(255,255,255,.28);
+      border-radius: 50%;
+      box-shadow: 0 0 0 42px rgba(255,255,255,.04), 0 0 0 84px rgba(255,255,255,.03);
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      width: fit-content;
+      color: white;
+      font-weight: 700;
+      letter-spacing: -.01em;
+      text-decoration: none;
+    }
+
+    .brand-mark {
+      width: 42px;
+      height: 42px;
+      display: grid;
+      place-items: center;
+      border: 1px solid rgba(255,255,255,.35);
+      border-radius: 50% 50% 46% 54%;
+      background: rgba(255,255,255,.12);
+      backdrop-filter: blur(12px);
+      box-shadow: inset 0 1px rgba(255,255,255,.22);
+    }
+
+    .brand-mark svg { width: 23px; height: 23px; }
+
+    .brand-name {
+      font-family: "Playfair Display", serif;
+      font-size: 1.18rem;
+    }
+
+    .story-copy {
+      max-width: 610px;
+      padding: 60px 3vw 0;
+    }
+
+    .eyebrow {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 20px;
+      color: #e4eccd;
+      font-size: .73rem;
+      font-weight: 700;
+      letter-spacing: .16em;
+      text-transform: uppercase;
+    }
+
+    .eyebrow::before {
+      content: "";
+      width: 30px;
+      height: 1px;
+      background: currentColor;
+    }
+
+    .story h1 {
+      font-family: "Playfair Display", serif;
+      font-size: clamp(3rem, 5.1vw, 5.25rem);
+      line-height: .98;
+      letter-spacing: -.045em;
+      text-wrap: balance;
+    }
+
+    .story h1 em { color: #dce7bd; font-weight: 600; }
+
+    .story-copy > p:last-of-type {
+      max-width: 490px;
+      margin-top: 24px;
+      color: rgba(255,255,255,.78);
+      line-height: 1.7;
+    }
+
+    .benefits {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      padding-top: 24px;
+      border-top: 1px solid rgba(255,255,255,.18);
+    }
+
+    .benefit {
+      color: rgba(255,255,255,.72);
+      font-size: .75rem;
+      line-height: 1.45;
+    }
+
+    .benefit strong {
+      display: block;
+      margin-bottom: 3px;
+      color: white;
+      font-size: .82rem;
+    }
+
+    .auth {
+      position: relative;
+      min-height: 100vh;
+      padding: 44px clamp(34px, 5vw, 78px) 36px;
+      display: grid;
+      place-items: center;
+      background:
+        radial-gradient(circle at 100% 0%, rgba(111,141,86,.15), transparent 25%),
+        var(--paper);
+    }
+
+    .auth::before {
+      content: "";
+      position: absolute;
+      top: 28px;
+      right: 32px;
+      width: 58px;
+      height: 58px;
+      opacity: .16;
+      background: var(--moss);
+      border-radius: 70% 30% 64% 36% / 54% 58% 42% 46%;
+      transform: rotate(30deg);
+    }
+
+    .form-shell { width: min(100%, 530px); }
+
+    .mobile-brand {
+      display: none;
+      margin-bottom: 42px;
+      color: var(--forest);
+    }
+
+    .mobile-brand .brand-mark { border: 0; background: var(--forest); }
+
+    .welcome { margin-bottom: 28px; }
+
+    .mini-label {
+      margin-bottom: 10px;
+      color: var(--moss);
+      font-size: .72rem;
+      font-weight: 700;
+      letter-spacing: .15em;
+      text-transform: uppercase;
+    }
+
+    .welcome h2 {
+      color: var(--forest-deep);
+      font-family: "Playfair Display", serif;
+      font-size: clamp(2.1rem, 3.5vw, 2.8rem);
+      line-height: 1.08;
+      letter-spacing: -.035em;
+    }
+
+    .welcome p:last-child {
+      margin-top: 10px;
+      color: var(--muted);
+      line-height: 1.55;
+    }
+
+    .flash {
+      margin-bottom: 19px;
+      padding: 12px 14px;
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      color: #792b25;
+      font-size: .87rem;
+      line-height: 1.45;
+      border: 1px solid #ebc9c5;
+      border-radius: 12px;
+      background: #fff2ef;
+    }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+    }
+
+    .field { margin-bottom: 16px; }
+    .field.full { grid-column: 1 / -1; }
+
+    .field-top {
+      min-height: 20px;
+      margin-bottom: 7px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    label {
+      color: #2e3d36;
+      font-size: .83rem;
+      font-weight: 600;
+    }
+
+    .optional {
+      color: #8a958e;
+      font-size: .7rem;
+      font-weight: 500;
+    }
+
+    .input-wrap { position: relative; }
+
+    .input-wrap > svg {
+      position: absolute;
+      top: 50%;
+      left: 14px;
+      width: 18px;
+      height: 18px;
+      color: #879188;
+      transform: translateY(-50%);
+      pointer-events: none;
+    }
+
+    input[type="text"], input[type="email"], input[type="password"] {
+      width: 100%;
+      height: 50px;
+      padding: 0 43px;
+      color: var(--ink);
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      outline: none;
+      background: rgba(255,255,255,.72);
+      transition: border-color .2s, box-shadow .2s, background .2s;
+    }
+
+    input::placeholder { color: #9ba39d; }
+    input:hover { border-color: #bdc8bc; }
+
+    input:focus {
+      border-color: var(--moss);
+      background: white;
+      box-shadow: 0 0 0 4px rgba(111,141,86,.12);
+    }
+
+    input[aria-invalid="true"] {
+      border-color: var(--error);
+      box-shadow: 0 0 0 4px rgba(169,56,45,.1);
+    }
+
+    .password-toggle {
+      position: absolute;
+      top: 50%;
+      right: 8px;
+      width: 35px;
+      height: 35px;
+      display: grid;
+      place-items: center;
+      color: #718078;
+      border: 0;
+      border-radius: 9px;
+      background: transparent;
+      transform: translateY(-50%);
+      cursor: pointer;
+    }
+
+    .password-toggle:hover { color: var(--forest); background: var(--sage); }
+    .password-toggle svg { width: 18px; height: 18px; }
+
+    .strength {
+      margin-top: 8px;
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 5px;
+    }
+
+    .strength span {
+      height: 3px;
+      border-radius: 99px;
+      background: #e3e7e1;
+      transition: background .2s;
+    }
+
+    .strength[data-score="1"] span:nth-child(-n+1) { background: #c85c4e; }
+    .strength[data-score="2"] span:nth-child(-n+2) { background: #c8964e; }
+    .strength[data-score="3"] span:nth-child(-n+3) { background: #8da05a; }
+    .strength[data-score="4"] span { background: #3f7958; }
+
+    .hint, .field-error {
+      margin-top: 6px;
+      color: #849087;
+      font-size: .69rem;
+      line-height: 1.35;
+    }
+
+    .field-error { display: none; color: var(--error); }
+    .field-error.show { display: block; }
+
+    .terms {
+      margin: 1px 0 20px;
+      display: flex;
+      align-items: flex-start;
+      gap: 9px;
+      color: var(--muted);
+      font-size: .78rem;
+      line-height: 1.5;
+      cursor: pointer;
+    }
+
+    .terms input {
+      flex: 0 0 auto;
+      width: 17px;
+      height: 17px;
+      margin-top: 1px;
+      accent-color: var(--forest);
+    }
+
+    .terms a { color: var(--forest); font-weight: 700; text-underline-offset: 2px; }
+
+    .submit {
+      width: 100%;
+      height: 54px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      color: white;
+      font-weight: 700;
+      border: 0;
+      border-radius: 13px;
+      background: linear-gradient(110deg, var(--forest-deep), #285846, var(--forest-deep));
+      background-size: 220% 100%;
+      box-shadow: 0 12px 28px rgba(23,56,45,.19);
+      cursor: pointer;
+      transition: transform .2s, box-shadow .2s, background-position .4s;
+    }
+
+    .submit:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 16px 34px rgba(23,56,45,.25);
+      background-position: 100% 0;
+    }
+
+    .submit:active { transform: translateY(0); }
+    .submit svg { width: 18px; height: 18px; transition: transform .25s; }
+    .submit:hover .arrow { transform: translateX(4px); }
+    .spinner { display: none; animation: spin .7s linear infinite; }
+    .submit.loading .spinner { display: block; }
+    .submit.loading .arrow { display: none; }
+
+    .login {
+      margin-top: 23px;
+      color: var(--muted);
+      text-align: center;
+      font-size: .88rem;
+    }
+
+    .login a { color: var(--forest); font-weight: 700; text-decoration: none; }
+    .login a:hover { text-decoration: underline; text-underline-offset: 3px; }
+
+    .password-toggle:focus-visible, .submit:focus-visible, a:focus-visible {
+      outline: 3px solid rgba(111,141,86,.42);
+      outline-offset: 3px;
+    }
+
+    @keyframes spin { to { transform: rotate(360deg); } }
+
+    @media (max-width: 980px) {
+      .page { grid-template-columns: 1fr; }
+      .story { display: none; }
+      .auth { min-height: 100vh; padding: 34px 24px; }
+      .mobile-brand { display: inline-flex; }
+    }
+
+    @media (max-width: 560px) {
+      .auth { align-items: start; padding: 25px 20px 32px; }
+      .mobile-brand { margin-bottom: 38px; }
+      .form-grid { grid-template-columns: 1fr; gap: 0; }
+      .field.full { grid-column: auto; }
+      .welcome h2 { font-size: 2.15rem; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        scroll-behavior: auto !important;
+        animation-duration: .01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: .01ms !important;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <main class="page">
+    <section class="story" aria-label="Bonsai marketplace introduction">
+      <a class="brand" href="{{ url_for('register') }}" aria-label="Bonsai Marketplace registration">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 20v-8m0 2c-1.7-3.6-4.2-5.7-7-6.4.1 3.7 2.3 6.3 7 6.4Zm0-2.4c1.5-3.4 3.8-5.4 7-6.1-.1 3.5-2.1 6-7 6.1Z"/><path d="M7 20h10M9 23h6"/>
+          </svg>
+        </span>
+        <span class="brand-name">Bonsai Marketplace</span>
+      </a>
+
+      <div class="story-copy">
+        <p class="eyebrow">Your collection starts here</p>
+        <h1>Grow a store.<br><em>Find your people.</em></h1>
+        <p>Join a marketplace built for bonsai lovers—from first-time collectors to growers with decades of patience.</p>
+      </div>
+
+      <div class="benefits" aria-label="Account benefits">
+        <p class="benefit"><strong>Your own storefront</strong>Showcase every tree beautifully.</p>
+        <p class="benefit"><strong>Trusted community</strong>Connect with real enthusiasts.</p>
+        <p class="benefit"><strong>Simple selling</strong>List plants without the clutter.</p>
+      </div>
+    </section>
+
+    <section class="auth" aria-labelledby="register-title">
+      <div class="form-shell">
+        <a class="brand mobile-brand" href="{{ url_for('register') }}" aria-label="Bonsai Marketplace registration">
+          <span class="brand-mark" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M12 20v-8m0 2c-1.7-3.6-4.2-5.7-7-6.4.1 3.7 2.3 6.3 7 6.4Zm0-2.4c1.5-3.4 3.8-5.4 7-6.1-.1 3.5-2.1 6-7 6.1Z"/><path d="M7 20h10M9 23h6"/>
+            </svg>
+          </span>
+          <span class="brand-name">Bonsai Marketplace</span>
+        </a>
+
+        <header class="welcome">
+          <p class="mini-label">Free grower account</p>
+          <h2 id="register-title">Create your account.</h2>
+          <p>A few details, then your bonsai storefront is ready to grow.</p>
+        </header>
+
+        {% with messages = get_flashed_messages() %}
+          {% if messages %}
+            {% for message in messages %}
+              <div class="flash" role="alert"><span aria-hidden="true">●</span><span>{{ message }}</span></div>
+            {% endfor %}
+          {% endif %}
+        {% endwith %}
+
+        <form method="POST" action="{{ url_for('register') }}" id="registerForm">
+          <div class="form-grid">
+            <div class="field">
+              <div class="field-top"><label for="full_name">Full name</label></div>
+              <div class="input-wrap">
+                <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="8" r="4"/><path d="M4.5 21a7.5 7.5 0 0 1 15 0"/></svg>
+                <input id="full_name" name="full_name" type="text" autocomplete="name" placeholder="Your full name" required>
+              </div>
+            </div>
+
+            <div class="field">
+              <div class="field-top"><label for="store_name">Store name</label></div>
+              <div class="input-wrap">
+                <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 10v10h16V10M3 4h18l-2 6H5L3 4Z"/><path d="M9 20v-6h6v6"/></svg>
+                <input id="store_name" name="store_name" type="text" autocomplete="organization" placeholder="Delhi Bonsai Works" required>
+              </div>
+            </div>
+
+            <div class="field">
+              <div class="field-top"><label for="username">Username</label></div>
+              <div class="input-wrap">
+                <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="8" r="4"/><path d="M4.5 21a7.5 7.5 0 0 1 15 0"/></svg>
+                <input id="username" name="username" type="text" autocomplete="username" placeholder="delhi_bonsai" minlength="3" required>
+              </div>
+            </div>
+
+            <div class="field">
+              <div class="field-top"><label for="email">Email address</label></div>
+              <div class="input-wrap">
+                <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m4 7 8 6 8-6"/></svg>
+                <input id="email" name="email" type="email" autocomplete="email" placeholder="you@example.com" required>
+              </div>
+            </div>
+
+            <div class="field">
+              <div class="field-top"><label for="password">Password</label></div>
+              <div class="input-wrap">
+                <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><rect x="4" y="10" width="16" height="11" rx="3"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg>
+                <input id="password" name="password" type="password" autocomplete="new-password" placeholder="At least 8 characters" minlength="8" required>
+                <button class="password-toggle" type="button" data-target="password" aria-label="Show password" aria-pressed="false">
+                  <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 12s3.5-6 9.5-6 9.5 6 9.5 6-3.5 6-9.5 6-9.5-6-9.5-6Z"/><circle cx="12" cy="12" r="2.5"/></svg>
+                </button>
+              </div>
+              <div class="strength" id="strength" data-score="0" aria-hidden="true"><span></span><span></span><span></span><span></span></div>
+              <p class="hint" id="strengthText">Use 8+ characters with a number or symbol.</p>
+            </div>
+
+            <div class="field">
+              <div class="field-top"><label for="confirm_password">Confirm password</label></div>
+              <div class="input-wrap">
+                <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><rect x="4" y="10" width="16" height="11" rx="3"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg>
+                <input id="confirm_password" name="confirm_password" type="password" autocomplete="new-password" placeholder="Repeat your password" minlength="8" required>
+                <button class="password-toggle" type="button" data-target="confirm_password" aria-label="Show confirmed password" aria-pressed="false">
+                  <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 12s3.5-6 9.5-6 9.5 6 9.5 6-3.5 6-9.5 6-9.5-6-9.5-6Z"/><circle cx="12" cy="12" r="2.5"/></svg>
+                </button>
+              </div>
+              <p class="field-error" id="passwordError" role="alert">The passwords do not match.</p>
+            </div>
+          </div>
+
+          <label class="terms" for="terms">
+            <input id="terms" name="terms" type="checkbox" value="1" required>
+            <span>I agree to the <a href="{{ url_for('terms') }}">Terms</a> and <a href="{{ url_for('privacy') }}">Privacy Policy</a>.</span>
+          </label>
+
+          <button class="submit" type="submit">
+            <span class="button-label">Create my account</span>
+            <svg class="arrow" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 12h14m-5-5 5 5-5 5"/></svg>
+            <svg class="spinner" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9" opacity=".25"/><path d="M21 12a9 9 0 0 0-9-9"/></svg>
+          </button>
+        </form>
+
+        <p class="login">Already have an account? <a id="loginLink" href="{{ url_for('login') }}">Sign in instead</a></p>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    const form = document.getElementById("registerForm");
+    const password = document.getElementById("password");
+    const confirmation = document.getElementById("confirm_password");
+    const passwordError = document.getElementById("passwordError");
+    const strength = document.getElementById("strength");
+    const strengthText = document.getElementById("strengthText");
+    const submitButton = form.querySelector(".submit");
+    const submitLabel = submitButton.querySelector(".button-label");
+    document.querySelectorAll(".password-toggle").forEach((button) => {
+      button.addEventListener("click", () => {
+        const input = document.getElementById(button.dataset.target);
+        const visible = input.type === "text";
+        input.type = visible ? "password" : "text";
+        button.setAttribute("aria-pressed", String(!visible));
+        button.setAttribute("aria-label", visible ? "Show password" : "Hide password");
+        input.focus({ preventScroll: true });
+      });
+    });
+
+    password.addEventListener("input", () => {
+      const value = password.value;
+      let score = 0;
+      if (value.length >= 8) score++;
+      if (/[a-z]/.test(value) && /[A-Z]/.test(value)) score++;
+      if (/\d/.test(value)) score++;
+      if (/[^A-Za-z0-9]/.test(value)) score++;
+      strength.dataset.score = String(score);
+      strengthText.textContent = [
+        "Use 8+ characters with a number or symbol.",
+        "A little more variety will make this safer.",
+        "Fair—add a symbol or mixed case if you can.",
+        "Good password.",
+        "Strong password. Nicely done."
+      ][score];
+    });
+
+    const validateMatch = () => {
+      const mismatch = confirmation.value.length > 0 && confirmation.value !== password.value;
+      confirmation.setAttribute("aria-invalid", String(mismatch));
+      passwordError.classList.toggle("show", mismatch);
+      return !mismatch;
+    };
+
+    confirmation.addEventListener("input", validateMatch);
+    password.addEventListener("input", () => confirmation.value && validateMatch());
+
+    form.addEventListener("submit", (event) => {
+      if (!validateMatch()) {
+        event.preventDefault();
+        confirmation.focus();
+        return;
+      }
+
+      submitButton.classList.add("loading");
+      submitButton.disabled = true;
+      submitLabel.textContent = "Creating your account…";
+    });
+  </script>
+</body>
+</html>

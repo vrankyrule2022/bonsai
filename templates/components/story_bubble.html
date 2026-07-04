@@ -1,0 +1,19 @@
+{% set variant = story_variant|default("mini") %}
+
+{% if story %}
+  {% if variant == "overlay" %}
+    <span class="story-life">
+      <span>{{ story.status|replace("_", " ")|title }}</span>
+      <strong>{{ story.remaining_life }}</strong>
+    </span>
+  {% else %}
+    <article class="story-bubble">
+      <img src="{{ story.image_url }}" alt="">
+      <div>
+        <strong>{{ story.title }}</strong>
+        <span>{{ story.remaining_life }} · {{ story.meta }}</span>
+      </div>
+      <button type="button" data-toast="Story opened">Open</button>
+    </article>
+  {% endif %}
+{% endif %}
